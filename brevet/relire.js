@@ -390,13 +390,22 @@
 
   const nw = t => `<span class="nw">${t}</span>`;
   const fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+  /* ch. 8 : la série rangée, la valeur du milieu */
+  const NOTES = [8, 9, 11, 12, 12, 15, 17];
+  const figMediane = svg(50, "Les 7 notes rangées : 8, 9, 11, 12, 12, 15, 17. La 4e note, 12, est au milieu : 3 notes avant, 3 notes après.", `
+    ${NOTES.map((v, k) => `<rect class="${k === 3 ? 'am ac' : 'al'}" x="${r1(2 + k * 16.6)}" y="4" width="15" height="17" rx="2" stroke="currentColor" stroke-width=".8"/><text x="${r1(9.5 + k * 16.6)}" y="16.5" font-size="9.5" text-anchor="middle"${k === 3 ? ' font-weight="700"' : ''}>${v}</text>`).join('')}
+    <g fill="none" stroke="currentColor" stroke-width=".8"><path d="M2 24 V27 H50.2 V24"/><path d="M68.4 24 V27 H116.6 V24"/></g>
+    <g font-size="8.5" text-anchor="middle"><text x="26" y="36">3 notes</text><text x="92.5" y="36">3 notes</text></g>
+    <g class="ac" stroke-width="1.1">${fleche(59.3, 23, 59.3, 36)}</g>
+    <text class="at" x="59.3" y="47" font-size="9" font-weight="700" text-anchor="middle">médiane</text>`);
+
   const P = DATA.relire.find(r => r.id === 'relire-prop').exemples;
   const reprise = k => ({ ...P[k], cours: 'ma-ch6' });
 
   DATA.relire.unshift({
     id: 'relire-maths',
     matiere: 'maths',
-    cours: ['ma-ch1', 'ma-ch2', 'ma-ch3', 'ma-ch4', 'ma-ch5', 'ma-ch6', 'ma-ch7'],
+    cours: ['ma-ch1', 'ma-ch2', 'ma-ch3', 'ma-ch4', 'ma-ch5', 'ma-ch6', 'ma-ch7', 'ma-ch8'],
     titre: 'Maths : exemples corrigés de tous les chapitres',
     sous: "À relire avant l'épreuve",
     faces: [
@@ -471,8 +480,7 @@
                   'F = arccos(5/8) ≈ <b>51°</b> (calculatrice en degrés).'],
             piege: 'choisir la formule qui utilise les deux longueurs connues (tan : opposé et adjacent).' }
         ] },
-      { titre: 'Verso · Chapitres 5 à 7',
-        conseil: "Toujours <b>vérifier</b> : remplacer x par la solution trouvée, regarder l'ordre de grandeur et l'unité.",
+      { titre: 'Verso · Chapitres 5 à 8',
         exemples: [
           { cours: 'ma-ch5', titre: 'Développer et réduire',
             enonce: 'Développer et réduire (2x + 3)(x − 4).',
@@ -527,7 +535,15 @@
             fig: figPolygone,
             sol: ['Répéter 3 fois : avancer de 100, puis tourner de 120 degrés.',
                   'Le lutin tourne de l\'angle <b>extérieur</b> : 360 ÷ 3 = <b>120°</b>.'],
-            piege: 'tourner de 60° est faux. Pour n côtés : 360 ÷ n degrés.' }
+            piege: 'tourner de 60° est faux. Pour n côtés : 360 ÷ n degrés.' },
+          { cours: 'ma-ch8', titre: 'Moyenne, médiane, étendue',
+            enonce: 'Notes de 7 élèves : 12 ; 8 ; 15 ; 9 ; 17 ; 12 ; 11. Calculer la moyenne, la médiane et l\'étendue.',
+            fig: figMediane,
+            sol: ['Moyenne : (12 + 8 + 15 + 9 + 17 + 12 + 11) ÷ 7 = 84 ÷ 7 = <b>12</b>.',
+                  'Rangées : 8 ; 9 ; 11 ; 12 ; 12 ; 15 ; 17. N = 7 : la médiane est la 4ᵉ note, <b>12</b>.',
+                  'Étendue : 17 − 8 = <b>9</b>.'],
+            piege: 'ranger avant de chercher la médiane ; si N est pair, moyenne des deux valeurs du milieu.' }
+
         ] }
     ]
   });

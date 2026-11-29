@@ -217,10 +217,16 @@ h2.section.auj { color: var(--blue); }
 .f-qcm > li > p::before { content: counter(q) ". "; color: color-mix(in srgb, var(--mc) 55%, #000); }
 .f-qcm ul { list-style: none; padding: 0 !important; margin: 0 !important; }
 .f-qcm ul li { display: flex; align-items: baseline; gap: .4em; margin: .08em 0; }
+.f-qcm ul.court { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .8em; }
 .f-qcm ul li i { flex: none; width: .78em; height: .78em; border: 1px solid #7C8597; border-radius: 1.5px; transform: translateY(.12em); }
 .f-qcm ul li b { flex: none; font-weight: 600; color: #6A7284; }
 
 .imp-corr { margin-top: 8px; }
+
+/* un extrait de tableur : lettres de colonnes et numéros de lignes en gris */
+table.tab.tableur th { background: #EEF1F6; color: #5B6375; font-weight: 600; font-size: .88em; padding: 3px 7px; }
+table.tab.tableur td { min-width: 2.2em; }
+table.tab.tableur td.g { text-align: left; font-weight: 600; white-space: nowrap; }
 
 /* =========================================================
    À RELIRE — exemples corrigés avec un petit schéma.

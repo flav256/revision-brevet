@@ -1704,7 +1704,9 @@ function feuille(m, tete, corps, pied, opts = {}) {
 /* brut : le texte des QCM de session contient du HTML ; celui des quiz de chapitre est du texte simple */
 function qcmImprime(questions, brut, coupe) {
   const t = x => brut ? x : esc(x);
-  return `<ol class="f-qcm"${coupe ? ' data-coupe' : ''}>${questions.map(q => `<li><p>${t(q.q)}</p><ul>${
+  /* réponses toutes courtes (des nombres…) : sur deux colonnes, la feuille respire */
+  const court = q => q.choix.every(c => String(c).replace(/<[^>]+>/g, '').length <= 12);
+  return `<ol class="f-qcm"${coupe ? ' data-coupe' : ''}>${questions.map(q => `<li><p>${t(q.q)}</p><ul${court(q) ? ' class="court"' : ''}>${
     q.choix.map((c, k) => `<li><i></i><b>${LETTRES[k]}</b><span>${t(c)}</span></li>`).join('')}</ul></li>`).join('')}</ol>`;
 }
 
