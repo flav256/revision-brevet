@@ -397,6 +397,11 @@ body.vue-carte .haut-page { bottom: calc(var(--tab-h) + env(safe-area-inset-bott
   box-shadow: 0 2px 5px rgba(0,0,0,.22); transition: transform .22s var(--ios); }
 .rg-switch.on { background: #34C759; }
 .rg-switch.on i { transform: translateX(20px); }
+.rg-maj { margin-top: 10px; }
+.rg-bouton { flex: none; border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap;
+  background: var(--blue); color: #fff; font: 600 14px/1.2 inherit; font-family: inherit; }
+.rg-bouton:active { transform: scale(.97); }
+.rg-bouton:disabled { opacity: .6; cursor: default; }
 .rg-exemple { margin: 4px 0 0; padding: 8px 10px; border-radius: 10px; background: #F5F7FA; font-size: 14px; color: var(--ink-2); }
 .rg-exemple b { color: var(--ink); }
 

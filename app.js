@@ -1956,13 +1956,13 @@ btnReglages.className = 'reglages-btn';
 btnReglages.title = 'Affichage';
 btnReglages.setAttribute('aria-haspopup', 'dialog');
 btnReglages.setAttribute('aria-expanded', 'false');
-btnReglages.setAttribute('aria-label', 'Affichage : taille du texte et mode relief');
+btnReglages.setAttribute('aria-label', 'Réglages : taille du texte, mode relief, mise à jour');
 btnReglages.innerHTML = '<span aria-hidden="true">A<small>A</small></span>';
 (document.querySelector('.topbar .wrap') || document.body).appendChild(btnReglages);
 const panneau = document.createElement('div');
 panneau.className = 'reglages';
 panneau.setAttribute('role', 'dialog');
-panneau.setAttribute('aria-label', 'Affichage');
+panneau.setAttribute('aria-label', 'Réglages');
 panneau.hidden = true;
 document.body.appendChild(panneau);
 panneau.addEventListener('click', e => e.stopPropagation());   // le contenu est redessiné à chaque choix
@@ -1975,7 +1975,55 @@ function remplirReglages() {
       <div><b>Mode relief</b><small>Le vocabulaire clé en gras et en couleur</small></div>
       <button type="button" class="rg-switch${Prefs.relief ? ' on' : ''}" role="switch" aria-checked="${Prefs.relief}" aria-label="Mode relief" onclick="basculerRelief()"><i></i></button>
     </div>
-    <p class="rg-exemple">Exemple : la <b>méiose</b> produit des <b>gamètes</b> à 23 chromosomes.</p>`;
+    <p class="rg-exemple">Exemple : la <b>méiose</b> produit des <b>gamètes</b> à 23 chromosomes.</p>
+    <div class="rg-ligne rg-maj">
+      <div><b>Mettre à jour l'application</b><small id="rgVersion">Recharge la dernière version du site.</small></div>
+      <button type="button" class="rg-bouton" onclick="mettreAJourApp(this)">Mettre à jour</button>
+    </div>`;
+  afficherVersion();
+}
+
+/* ---------- mettre à jour l'application ----------
+   Installée sur l'écran d'accueil, l'application reste ouverte en mémoire et ne se recharge
+   pas d'elle-même. Le bouton demande au service worker de chercher sa nouvelle version
+   (sw.js), attend qu'elle soit installée, puis recharge la page : les fichiers sont alors
+   pris sur le réseau (sw.js : réseau d'abord, sans cache du navigateur). */
+let majEnCours = false;
+const attendre = ms => new Promise(ok => setTimeout(ok, ms));
+function afficherVersion() {
+  const z = document.getElementById('rgVersion');
+  if (!z || !window.caches) return;
+  caches.keys().then(ks => {
+    const v = Math.max(0, ...ks.map(k => Number((/revision-brevet-v(\d+)/.exec(k) || [])[1] || 0)));
+    if (v && z.isConnected && !majEnCours) z.textContent = `Version ${v} installée. Recharge la dernière version du site.`;
+  }).catch(() => {});
+}
+async function mettreAJourApp(btn) {
+  if (majEnCours) return;
+  const z = document.getElementById('rgVersion');
+  if (navigator.onLine === false) {
+    if (z) z.textContent = 'Pas de connexion : réessaie quand tu seras en ligne.';
+    return;
+  }
+  majEnCours = true;
+  btn.disabled = true;
+  btn.textContent = 'Mise à jour…';
+  if (z) z.textContent = 'Recherche de la dernière version…';
+  try {
+    const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
+    if (reg) {
+      await Promise.race([reg.update(), attendre(6000)]);
+      const nouveau = reg.installing || reg.waiting;
+      if (nouveau) {
+        if (z) z.textContent = 'Nouvelle version trouvée : installation…';
+        await Promise.race([new Promise(ok => {
+          const fini = () => { if (nouveau.state === 'activated' || nouveau.state === 'redundant') ok(); };
+          nouveau.addEventListener('statechange', fini); fini();
+        }), attendre(8000)]);
+      }
+    }
+  } catch { /* pas grave : on recharge quand même, les fichiers viennent du réseau */ }
+  location.reload();
 }
 function ouvrirReglages(ouvrir) {
   const o = ouvrir === undefined ? panneau.hidden : ouvrir;
@@ -2201,7 +2249,7 @@ if ('serviceWorker' in navigator) {
      effacerait, par exemple, le mot de passe de l'Espace en cours de saisie) */
   let recharge = !navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (recharge) return;
+    if (recharge || majEnCours) return;   // le bouton « Mettre à jour » recharge lui-même
     recharge = true;
     location.reload();
   });

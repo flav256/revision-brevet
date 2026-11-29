@@ -26,6 +26,10 @@ Il reprend son moteur, son style et ses chapitres, et ajoute trois choses :
 - **Affichage** (bouton « Aa » en haut à droite) : taille du texte (petit, normal, grand, très grand) et
   mode relief (mots-clés et vocabulaire du chapitre en gras, en couleur, surlignés). Réglages gardés sur
   l'appareil. Toutes les tailles de texte du contenu dépendent de la variable CSS `--fs`.
+  Le même panneau a un bouton **« Mettre à jour »** : il demande au service worker de chercher la nouvelle
+  version (sw.js), attend son installation puis recharge l'application. Utile sur iPhone, où l'application
+  installée reste ouverte en mémoire. Le numéro affiché est celui du cache (`CACHE` dans sw.js) : on
+  l'augmente à chaque publication.
 - **Examens blancs** : trois sujets par matière (français, maths, histoire-géographie-EMC, SVT,
   physique-chimie, technologie) au format des épreuves du brevet 2027, sur les chapitres du 1er trimestre.
   Chaque sujet a sa page de garde, son chronomètre, son impression, et une page de corrigé (réponses,
