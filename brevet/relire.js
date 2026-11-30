@@ -714,6 +714,123 @@
     ]
   });
 
+  /* =========================================================
+     FRANÇAIS : les modes et les temps, leurs valeurs.
+     Le cours sur un exemple (un verbe à chaque mode), puis des
+     phrases déjà analysées : la méthode, le corrigé, le piège.
+     ========================================================= */
+  const figPlans = svg(38, "Une longue bande, l'imparfait : le décor, la durée, l'habitude. Au-dessus, trois flèches courtes : les actions au passé simple, qui font avancer le récit.", `
+    <text class="at" x="60" y="8" font-size="8.5" font-weight="700" text-anchor="middle">passé simple : les actions</text>
+    <g class="ac" stroke-width="1.4">${fleche(30, 11.5, 30, 20.5)}${fleche(60, 11.5, 60, 20.5)}${fleche(90, 11.5, 90, 20.5)}</g>
+    <rect class="aol ao" x="3" y="23" width="114" height="12" rx="2" stroke-width=".8"/>
+    <text class="aot" x="60" y="31.6" font-size="8" font-weight="700" text-anchor="middle">imparfait : le décor, la durée</text>`);
+
+  const figAvant = svg(38, "Une flèche du temps : « avait fini » (plus-que-parfait) est placé avant « est arrivée » (passé composé).", `
+    <g stroke="currentColor" stroke-width="1">${fleche(3, 20, 117, 20)}</g>
+    <circle class="aof" cx="26" cy="20" r="3"/><circle class="af" cx="90" cy="20" r="3"/>
+    <g font-size="8.5" font-weight="700" text-anchor="middle"><text class="aot" x="26" y="11">avait fini</text><text class="at" x="90" y="11">est arrivée</text></g>
+    <g font-size="7.5"><text x="2" y="33">plus-que-parfait</text><text x="90" y="33" text-anchor="middle">passé composé</text></g>`);
+
+  DATA.relire.push({
+    id: 'relire-fr-temps',
+    matiere: 'francais',
+    cours: [],
+    titre: 'Les modes et les temps : exemples corrigés',
+    sous: "À relire avant l'évaluation",
+    faces: [
+      { titre: 'Recto · Les modes, le présent, le passé, le futur',
+        conseil: "Pour chaque verbe, la réponse complète : <b>le temps + le mode + la valeur</b>. Exemple : « il pleuvait » : imparfait de l'indicatif, valeur de description.",
+        definitions: {
+          titre: 'Les modes sur un exemple',
+          enonce: 'Le même verbe, <b>venir</b>, à chaque mode. Les modes <b>personnels</b> se conjuguent (je, tu, il…) ; les modes <b>impersonnels</b> non.',
+          lignes: [
+            ['Indicatif', "le réel, le certain ; c'est lui qui a le plus de temps", "Il <b>vient</b> demain."],
+            ['Subjonctif', "l'envisagé : volonté, obligation, souhait, crainte, doute ; souvent après « que »", "Il faut qu'il <b>vienne</b>."],
+            ['Conditionnel', "l'hypothèse, l'imaginaire ; la politesse (souvent rangé parmi les temps de l'indicatif)", "S'il pouvait, il <b>viendrait</b>."],
+            ['Impératif', "ordre, conseil, interdiction ; pas de sujet (tu, nous, vous)", "<b>Viens</b> ! <b>Ne venez pas</b>."],
+            ['Infinitif', "le nom du verbe, non conjugué", "Il veut <b>venir</b>."],
+            ['Participe', "présent en -ant ; passé : adjectif, ou dans un temps composé", "<b>venant</b> ; il est <b>venu</b>"],
+            ['Gérondif', "en + participe présent : quand ? comment ?", "<b>En venant</b>, il m'a vu."]
+          ]
+        },
+        exemples: [
+          { titre: 'Les valeurs du présent',
+            enonce: "« Je t'écris de Munich. » · « L'eau bout à 100 °C. » · « Chaque matin, il prend le bus. » · « En 1933, Hitler arrive au pouvoir. »",
+            methode: 'se demander : maintenant ? toujours ? souvent ? ou dans un récit du passé ?',
+            sol: ["écris : présent d'<b>énonciation</b> (au moment où l'on écrit).",
+                  'bout : présent de <b>vérité générale</b> (toujours vrai).',
+                  "prend : présent d'<b>habitude</b> (action répétée).",
+                  'arrive : présent de <b>narration</b> (fait passé raconté au présent, plus vivant).'],
+            piege: 'le présent ne veut pas toujours dire « maintenant » : « je pars dans cinq minutes » parle du futur.' },
+          { titre: 'Imparfait ou passé simple ?',
+            enonce: "« La nuit tombait et le vent soufflait. Soudain, quelqu'un frappa à la porte. »",
+            fig: figPlans,
+            methode: "le décor ou l'action ?",
+            sol: ['tombait, soufflait : imparfait, <b>arrière-plan</b> (description, durée).',
+                  "frappa : passé simple, <b>premier plan</b> (action brève qui fait avancer le récit).",
+                  "L'imparfait dit aussi l'<b>habitude</b> : « Tous les soirs, il lisait. »"],
+            piege: '« je frappai » ou « je frappais » ? Avec nous : nous frappâmes (passé simple), nous frappions (imparfait).' },
+          { titre: 'Les temps composés',
+            enonce: '« Quand elle est arrivée, il avait déjà fini sa lettre. »',
+            fig: figAvant,
+            methode: "auxiliaire (avoir ou être) + participe passé : le temps de l'<b>auxiliaire</b> donne le nom du temps.",
+            sol: ['est arrivée : auxiliaire au présent → <b>passé composé</b> (action achevée).',
+                  "avait fini : auxiliaire à l'imparfait → <b>plus-que-parfait</b>, action <b>antérieure</b> à une autre.",
+                  'De même : eut fini (passé antérieur), aura fini (futur antérieur), aurait fini (conditionnel passé).'],
+            piege: '« il est venu » est un passé composé, pas un présent : « est » n\'est que l\'auxiliaire.' },
+          { titre: 'Futur ou conditionnel ?',
+            enonce: "« Je viendrai demain. » · « S'il faisait beau, je viendrais. » · « Il a promis qu'il viendrait. » · « Je voudrais un renseignement. »",
+            methode: 'remplacer je par nous : nous viendrons (futur), nous viendrions (conditionnel).',
+            sol: ['viendrai : <b>futur</b>, action à venir.',
+                  'viendrais : conditionnel, <b>hypothèse</b> (si + imparfait → conditionnel).',
+                  'viendrait : <b>futur dans le passé</b>. voudrais : <b>politesse</b>.',
+                  'Dans un journal, « le ministre serait malade » : information <b>non confirmée</b>.'],
+            piege: 'jamais de conditionnel juste après si : « si j\'aurais » est faux, on dit « si j\'avais ».' }
+        ] },
+      { titre: 'Verso · Subjonctif, impératif, paroles rapportées, terminaisons',
+        exemples: [
+          { titre: 'Le subjonctif',
+            enonce: "« Il faut que tu sois prêt. » · « Je veux qu'il parte. » · « Bien qu'il pleuve, nous sortons. »",
+            methode: "chercher ce qui l'appelle : il faut que, vouloir que, avoir peur que, bien que, pour que, avant que…",
+            sol: ['sois, parte, pleuve : <b>subjonctif présent</b> : une action <b>envisagée</b>, pas un fait certain.',
+                  'Test : mettre le verbe faire : il faut que tu <b>fasses</b> → subjonctif.'],
+            piege: '« que » n\'appelle pas toujours le subjonctif : « je sais qu\'il vient » (fait certain : indicatif).' },
+          { titre: "L'impératif",
+            enonce: '« Écoute-moi. » · « Ne fumez pas ici. » · « Partons ! »',
+            methode: 'pas de sujet, et seulement trois personnes : tu, nous, vous.',
+            sol: ['Écoute : <b>ordre</b>. Ne fumez pas : <b>interdiction</b>. Partons : <b>invitation, conseil</b>.'],
+            piege: 'verbes en -er : pas de s avec tu : « écoute », « mange », « va » (mais « vas-y »).' },
+          { titre: 'Infinitif, participe, gérondif',
+            enonce: '« En lisant ses lettres, Max comprend que son ami a changé. »',
+            methode: 'ces modes ne se conjuguent pas : pas de personne, pas de sujet à eux.',
+            sol: ["lisant : <b>gérondif</b> (en + participe présent) : quand ? pendant qu'il lit.",
+                  "comprend : présent de l'indicatif ; a changé : passé composé de l'indicatif."],
+            piege: 'le gérondif a le même sujet que le verbe principal : c\'est Max qui lit.' },
+          { titre: 'Paroles rapportées : les temps changent',
+            enonce: 'Il a dit : « Je pars demain et je reviendrai. » Au discours indirect ?',
+            methode: 'verbe de parole au passé : on décale les temps, les pronoms et les indications de temps.',
+            sol: ["Il a dit <b>qu'il partait le lendemain et qu'il reviendrait</b>.",
+                  'présent → imparfait ; futur → conditionnel ; passé composé → plus-que-parfait ; je → il ; demain → le lendemain.'],
+            piege: 'au discours indirect : plus de guillemets, mais « que » devant chaque verbe rapporté.' },
+          { titre: 'Reconnaître le temps à la terminaison',
+            enonce: "« il chantait » · « il chanta » · « il chantera » · « il chanterait » · « qu'il chante »",
+            methode: "regarder la fin du verbe ; le futur et le conditionnel gardent l'infinitif (chanter-).",
+            sol: ['chantait : <b>imparfait</b> (-ais, -ais, -ait, -ions, -iez, -aient).',
+                  'chanta : <b>passé simple</b> (-ai, -as, -a, -âmes, -âtes, -èrent ; ou -is, -it / -us, -ut).',
+                  'chantera : <b>futur</b> (-rai, -ras, -ra, -rons, -rez, -ront).',
+                  "chanterait : <b>conditionnel</b> = radical du futur + terminaisons de l'imparfait.",
+                  "qu'il chante : <b>subjonctif présent</b> (-e, -es, -e, -ions, -iez, -ent)."],
+            piege: "« il chante » et « qu'il chante » se ressemblent : avec faire, il fait (indicatif), qu'il fasse (subjonctif)." },
+          { titre: 'Les verbes qui piègent',
+            enonce: 'Être, avoir, aller, faire, venir, prendre : au subjonctif présent et au passé simple ?',
+            methode: 'les apprendre par cœur, à la 3ᵉ personne du singulier.',
+            sol: ["Subjonctif : qu'il <b>soit</b>, qu'il <b>ait</b>, qu'il <b>aille</b>, qu'il <b>fasse</b>, qu'il <b>vienne</b>, qu'il <b>prenne</b>.",
+                  'Passé simple : il <b>fut</b>, il <b>eut</b>, il <b>alla</b>, il <b>fit</b>, il <b>vint</b>, il <b>prit</b>.'],
+            piege: 'pas de « il venit » ni de « il prena » : il vint, il prit. Et « qu\'il aille », pas « qu\'il alle ».' }
+        ] }
+    ]
+  });
+
   /* espaces insécables : pas de retour à la ligne entre un nombre et son unité,
      ni avant « : », ni au milieu de « 50 000 », ni juste après un signe d'opération */
   const insecable = t => t
@@ -724,7 +841,9 @@
     .replace(/ ([:;!?»])/g, ' $1').replace(/« /g, '« ')
     /* pas de retour à la ligne dans une petite parenthèse, ni entre « )( » */
     .replace(/\(([^()<>]{1,14})\)/g, (m, c) => '(' + c.replace(/ /g, '\u00a0') + ')')
-    .replace(/\)\(/g, ')\u2060(');
+    .replace(/\)\(/g, ')\u2060(')
+    /* une terminaison (« -aient ») ne se coupe pas après son tiret */
+    .replace(/(^|[\s(])-(?=[a-zàâçéèêëîïôûù])/g, '$1-\u2060');
   for (const f of DATA.relire) for (const face of f.faces || [f]) {
     if (face.conseil) face.conseil = insecable(face.conseil);
     const d = face.definitions;

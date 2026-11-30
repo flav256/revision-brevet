@@ -342,6 +342,7 @@ table.tab.tableur td.g { text-align: left; font-weight: 600; white-space: nowrap
 .feuille .rl-defs-t th[scope] { white-space: nowrap; color: #1B2232; }
 .feuille .rl-defs-ex::before { content: none; }
 .feuille .rl-defs-ex { color: #1B2232; }
+.rl-defs-seul .rl-defs-c, .feuille .rl-defs-seul .rl-defs-c { grid-template-columns: minmax(0, 1fr); }
 
 /* --- liens sous le site --- */
 .avis-bas a { color: inherit; }

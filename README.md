@@ -18,6 +18,9 @@ Il reprend son moteur, son style et ses chapitres, et ajoute trois choses :
   « Proportionnalité : exemples corrigés », 12 exemples sur une page A4 ;
   « Statistiques : exemples corrigés », une page A4 : « le cours sur un exemple » (bloc `definitions` : une série,
   et chaque mot appliqué à cette série), puis 8 exemples avec leur `methode`, leur corrigé et leur piège.
+  « Les modes et les temps : exemples corrigés » (français, A4 recto verso) : les 7 modes sur le verbe venir,
+  puis 10 phrases analysées (valeurs du présent, imparfait / passé simple, temps composés, futur / conditionnel,
+  subjonctif, impératif, gérondif, paroles rapportées, terminaisons, verbes irréguliers). `fig` y est facultatif.
   Elles sont en tête de la matière dans Révision, sur la page Maths et dans Examens (pour « tous les chapitres »).
   Depuis un chapitre, le lien ouvre directement ses exemples. À l'écran : `#/relire/<id>` ; impression : `#/imprimer/relire/<id>`
   (la taille du texte s'ajuste pour que chaque face tienne sur une page).

@@ -977,7 +977,7 @@ function exempleRelire(e, n, classe = '', tag = '') {
 
 /* « le cours sur un exemple » : une série, et chaque mot du cours appliqué à cette série */
 function definitionsRelire(d, classe = '') {
-  return `<section class="rl-defs${classe}">
+  return `<section class="rl-defs${d.fig ? '' : ' rl-defs-seul'}${classe}">
     ${d.titre ? `<h3>${esc(d.titre)}</h3>` : ''}
     <p class="rl-q">${d.enonce}</p>
     <div class="rl-defs-c">
@@ -1002,7 +1002,7 @@ function vueRelire(id) {
   let html = fil([['Accueil', '#/'], ['Révision', '#/revision'], [m.nom, null]])
     + `<span class="flag chapflag" style="margin:12px 0 0"><i class="dot" style="background:${m.couleur}"></i>${esc(m.nom)} · À relire${multi ? ' · tous les chapitres' : cours.length ? ' · ' + esc(cours[0].numero) : ''}</span>
     <h1 class="title">${esc(r.titre)}</h1>
-    <p class="subtitle">${esc(r.sous || 'À relire')} : ${defs.length ? 'le cours sur un exemple, puis ' : ''}${tous.length} exemples déjà corrigés${multi ? ` des ${cours.length} chapitres` : ''}, chacun avec un petit schéma${tous.some(e => e.methode) ? ', la méthode et le piège' : ''}. Rien à faire : on lit. Imprimé : ${multi ? 'une feuille A4 recto verso' : 'une page A4'}.</p>
+    <p class="subtitle">${esc(r.sous || 'À relire')} : ${defs.length ? 'le cours sur un exemple, puis ' : ''}${tous.length} exemples déjà corrigés${multi ? ` des ${cours.length} chapitres` : ''}${tous.every(e => e.fig) ? ', chacun avec un petit schéma' : ''}${tous.some(e => e.methode) ? ', avec la méthode et le piège' : ''}. Rien à faire : on lit. Imprimé : ${facesRelire(r).length > 1 ? 'une feuille A4 recto verso' : 'une page A4'}.</p>
     <div class="actions">
       <button class="btn imp" onclick="go('#/imprimer/relire/${r.id}')">${ICONE_IMP}Imprimer (${formatRelire(r)})</button>
       ${multi ? '' : cours.map(c => `<button class="btn quiet" onclick="go('#/chapitre/${c.id}')">Le cours</button>`).join('')}
