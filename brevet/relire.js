@@ -548,6 +548,172 @@
     ]
   });
 
+  /* =========================================================
+     STATISTIQUES (ch. 8) : une page A4. D'abord le cours sur un
+     exemple (chaque mot appliqué à la même série), puis des
+     exemples déjà corrigés : la méthode, le corrigé, le piège.
+     ========================================================= */
+  const BUTS = [0, 1, 1, 2, 2, 3, 3, 3, 4, 5];
+  const figDefs = svg(56, "Les 10 valeurs rangées : 0, 1, 1, 2, 2, 3, 3, 3, 4, 5. La valeur 3 apparaît 3 fois. Le trait du milieu sépare 5 valeurs à gauche et 5 à droite : médiane = (2 + 3) ÷ 2 = 2,5. Plus petite valeur 0, plus grande 5.", `
+    ${BUTS.map((v, k) => `<rect class="${k >= 5 && k <= 7 ? 'aol ao' : 'al'}" x="${r1(2.6 + k * 11.6)}" y="12" width="10.4" height="15" rx="2" stroke="currentColor" stroke-width=".7"/><text x="${r1(7.8 + k * 11.6)}" y="22.6" font-size="9" text-anchor="middle"${k === 4 || k === 5 ? ' font-weight="700"' : ''}>${v}</text>`).join('')}
+    <g font-size="7.5" text-anchor="middle"><text x="7.8" y="8">min</text><text x="112.2" y="8">max</text><text class="aot" x="77.4" y="8" font-weight="700">3 fois</text></g>
+    <line class="ac" x1="60" y1="9" x2="60" y2="30" stroke-width="1.3" stroke-dasharray="2.4 1.8"/>
+    <g fill="none" stroke="currentColor" stroke-width=".8"><path d="M2.6 30 V33 H58.6 V30"/><path d="M61.4 30 V33 H117.4 V30"/></g>
+    <g font-size="7.5" text-anchor="middle"><text x="30.6" y="41">5 valeurs</text><text x="89.4" y="41">5 valeurs</text></g>
+    <g class="ac" stroke-width="1.1">${fleche(60, 34, 60, 44)}</g>
+    <text class="at" x="60" y="53" font-size="8" font-weight="700" text-anchor="middle">médiane = (2 + 3) ÷ 2 = 2,5</text>`);
+
+  const a115 = 115.2 * Math.PI / 180;
+  const figFreq = svg(44, "Un disque : le secteur « vélo » fait 115,2 degrés. 8 divisé par 25 égale 0,32, soit 32 % ; fois 360 donne 115,2 degrés.", `
+    <circle class="al" cx="22" cy="22" r="19" stroke="currentColor" stroke-width=".8"/>
+    <path class="af" d="M22 22 L22 3 A19 19 0 0 1 ${r1(22 + 19 * Math.sin(a115))} ${r1(22 - 19 * Math.cos(a115))} Z"/>
+    <text x="47" y="13" font-size="9">8 ÷ 25 = 0,32</text>
+    <text class="at" x="47" y="25.5" font-size="10" font-weight="700">= 32 %</text>
+    <text x="47" y="38" font-size="8.5">× 360 → <tspan class="at" font-weight="700">115,2°</tspan></text>`);
+
+  const svgL = (h, label, corps) =>
+    `<svg viewBox="0 0 156 ${h}" role="img" aria-label="${label}" stroke-linecap="round" stroke-linejoin="round">${corps}</svg>`;
+  const figTabEff = svgL(42, "Tableau : notes 10, 12 et 15 ; effectifs 3, 5 et 2, au total 10 ; produits note fois effectif 30, 60 et 30, au total 120.", `
+    <rect class="al" x="130" y="2" width="24" height="37.5"/>
+    <g fill="none" stroke="currentColor" stroke-width=".8"><rect x="2" y="2" width="152" height="37.5" rx="1.5"/>
+      <line x1="2" y1="14.5" x2="154" y2="14.5"/><line x1="2" y1="27" x2="154" y2="27"/>
+      ${[40, 70, 100, 130].map(x => `<line x1="${x}" y1="2" x2="${x}" y2="39.5"/>`).join('')}</g>
+    <g font-size="8.5"><text x="4.5" y="11.5">note</text><text x="4.5" y="24">effectif</text><text x="4.5" y="36.5">produit</text></g>
+    <g font-size="10" text-anchor="middle">${[[10, 3, 30], [12, 5, 60], [15, 2, 30]].map(([n, e, x], k) =>
+      `<text x="${55 + 30 * k}" y="12">${n}</text><text x="${55 + 30 * k}" y="24.5">${e}</text><text x="${55 + 30 * k}" y="37">${x}</text>`).join('')}
+      <text class="gris" x="142" y="11.5" font-size="8">total</text>
+      <text class="at" x="142" y="24.5" font-weight="700">10</text><text class="at" x="142" y="37" font-weight="700">120</text></g>`);
+
+  const COEF = [[14, 'am'], [14, 'am'], [8, 'al'], [11, 'aol ao'], [11, 'aol ao'], [11, 'aol ao']];
+  const figCoef = svg(44, "Six cases : 14 et 14 (coefficient 2), 8 (coefficient 1), 11, 11 et 11 (coefficient 3). 69 divisé par 6 égale 11,5.", `
+    ${COEF.map(([v, c], k) => `<rect class="${c}" x="${3 + 19 * k}" y="4" width="17" height="16" rx="2" stroke="currentColor" stroke-width=".7"/><text x="${11.5 + 19 * k}" y="15.5" font-size="9" text-anchor="middle">${v}</text>`).join('')}
+    <g font-size="8.5" text-anchor="middle"><text x="21" y="30">coef 2</text><text x="49.5" y="30">coef 1</text><text x="87.5" y="30">coef 3</text></g>
+    <text class="at" x="60" y="41" font-size="9.5" font-weight="700" text-anchor="middle">69 ÷ 6 = 11,5</text>`);
+
+  const figManque = svg(46, "Une barre de 52 points : 12, 11 et 13, soit 36 points déjà obtenus, et une case vide de 16 points.", `
+    <g stroke="currentColor" stroke-width=".7"><rect class="al" x="4" y="15" width="25.8" height="14"/><rect class="al" x="29.8" y="15" width="23.7" height="14"/><rect class="al" x="53.5" y="15" width="28" height="14"/>
+      <rect class="aol" x="81.5" y="15" width="34.5" height="14" stroke-dasharray="2.2 1.6"/></g>
+    <g font-size="9" text-anchor="middle"><text x="16.9" y="25.3">12</text><text x="41.7" y="25.3">11</text><text x="67.5" y="25.3">13</text><text class="aot" x="98.8" y="25.5" font-weight="700">?</text></g>
+    <g fill="none" stroke="currentColor" stroke-width=".8"><path d="M4 12 V9 H116 V12"/><path d="M4 32 V35 H81.5 V32"/></g>
+    <g font-size="8.5" text-anchor="middle"><text x="60" y="6.5">il faut 4 × 13 = 52 points</text><text x="42.8" y="44">déjà 36</text></g>
+    <text class="aot" x="118" y="44" font-size="8.5" font-weight="700" text-anchor="end">52 − 36 = 16</text>`);
+
+  const TRAJETS = [5, 5, 8, 12, 15, 20, 30];
+  const figMed7 = svg(50, "Les 7 temps rangés : 5, 5, 8, 12, 15, 20, 30. La 4e valeur, 12, est au milieu : 3 valeurs avant, 3 après.", `
+    ${TRAJETS.map((v, k) => `<rect class="${k === 3 ? 'am ac' : 'al'}" x="${r1(2 + k * 16.6)}" y="4" width="15" height="17" rx="2" stroke="currentColor" stroke-width=".8"/><text x="${r1(9.5 + k * 16.6)}" y="16.5" font-size="9.5" text-anchor="middle"${k === 3 ? ' font-weight="700"' : ''}>${v}</text>`).join('')}
+    <g fill="none" stroke="currentColor" stroke-width=".8"><path d="M2 24 V27 H50.2 V24"/><path d="M68.4 24 V27 H116.6 V24"/></g>
+    <g font-size="8.5" text-anchor="middle"><text x="26" y="36">3 valeurs</text><text x="92.5" y="36">3 valeurs</text></g>
+    <g class="ac" stroke-width="1.1">${fleche(59.3, 23, 59.3, 36)}</g>
+    <text class="at" x="59.3" y="47" font-size="9" font-weight="700" text-anchor="middle">médiane</text>`);
+
+  /* les 20 élèves rangés : 4 « 0 », 9 « 1 », 5 « 2 », 2 « 3 » ; rangs 10 et 11 en couleur */
+  const groupe = k => k < 4 ? 0 : k < 13 ? 1 : k < 18 ? 2 : 3;
+  let rangs = '';
+  for (let k = 0; k < 20; k++) rangs += `<rect class="${k === 9 || k === 10 ? 'af' : groupe(k) % 2 ? 'am' : 'al'}" x="${r1(3 + 7.5 * k)}" y="13" width="6.8" height="14" rx="1.2" stroke="currentColor" stroke-width=".45"/>`;
+  const bord = n => r1(3 + 7.5 * n - 0.35);
+  const figCumul = svgL(52, "Les 20 élèves rangés : 4 ont 0 frère ou sœur, 9 en ont 1, 5 en ont 2, 2 en ont 3. Effectifs cumulés 4, 13, 18, 20. Les rangs 10 et 11 sont dans le groupe « 1 » : médiane 1.", `${rangs}
+    <g font-size="9.5" font-weight="700" text-anchor="middle"><text x="17.7" y="10">0</text><text x="66.4" y="10">1</text><text x="118.9" y="10">2</text><text x="145.2" y="10">3</text></g>
+    <g stroke="currentColor" stroke-width=".8">${[4, 13, 18, 20].map(n => `<line x1="${bord(n)}" y1="28" x2="${bord(n)}" y2="31"/>`).join('')}</g>
+    <g font-size="8.5" text-anchor="middle"><text x="${bord(4)}" y="38.5">4</text><text x="${bord(13)}" y="38.5">13</text><text x="${bord(18)}" y="38.5">18</text><text x="155" y="38.5" text-anchor="end">20</text></g>
+    <g class="ac" stroke-width="1.1">${fleche(77.7, 29, 77.7, 40)}</g>
+    <text class="at" x="78" y="50" font-size="9" font-weight="700" text-anchor="middle">rangs 10 et 11 : médiane 1</text>`);
+
+  const SAL = [1500, 1600, 1700, 1800, 9000], hs = v => r1(v * 42 / 9000);
+  const figExtreme = svgL(57, "Cinq bâtons : quatre petits salaires, de 1 500 à 1 800 euros, et un grand de 9 000 euros. La ligne de la médiane, 1 700 euros, passe au niveau des petits bâtons ; celle de la moyenne, 3 120 euros, est tirée vers le haut.", `
+    ${SAL.map((v, k) => `<rect class="${k === 4 ? 'aol ao' : 'am'}" x="${78 + 15 * k}" y="${r1(54 - hs(v))}" width="11" height="${hs(v)}" stroke="currentColor" stroke-width=".6"/>`).join('')}
+    <line x1="75" y1="54" x2="154" y2="54" stroke="currentColor" stroke-width=".9"/>
+    <line class="ao" x1="75" y1="${r1(54 - hs(3120))}" x2="154" y2="${r1(54 - hs(3120))}" stroke-width="1.3" stroke-dasharray="3 2"/>
+    <line class="ac" x1="75" y1="${r1(54 - hs(1700))}" x2="154" y2="${r1(54 - hs(1700))}" stroke-width="1.3"/>
+    <g font-size="9" font-weight="700" text-anchor="end"><text class="aot" x="72" y="${r1(56 - hs(3120))}">moyenne 3 120 €</text><text class="at" x="72" y="${r1(59.5 - hs(1700))}">médiane 1 700 €</text></g>
+    <text x="155" y="9" font-size="8.5" text-anchor="end">9 000 €</text>`);
+
+  const COLS = [[29, 'A'], [56.5, 'B'], [73.5, 'C'], [90.5, 'D'], [107.5, 'E'], [135, 'F']];
+  const LIGNES = [['nombre', [0, 1, 2, 3], ''], ['effectif', [4, 9, 5, 2], '20'], ['produit', [0, 9, 10, 6], '']];
+  const figTableur = svgL(49, "Un tableur : ligne 1, les nombres 0, 1, 2, 3 de B1 à E1 ; ligne 2, les effectifs 4, 9, 5, 2, et 20 en F2 ; ligne 3, les produits 0, 9, 10, 6. Les cellules F2 et B3 sont entourées.", `
+    <g fill="none" stroke="currentColor" stroke-width=".7"><rect x="2" y="2" width="152" height="45" rx="1.5"/>
+      ${[11, 23, 35].map(y => `<line x1="2" y1="${y}" x2="154" y2="${y}"/>`).join('')}
+      ${[10, 48, 65, 82, 99, 116].map(x => `<line x1="${x}" y1="2" x2="${x}" y2="47"/>`).join('')}</g>
+    <g class="gris" font-size="8" text-anchor="middle">${COLS.map(([x, l]) => `<text x="${x}" y="9">${l}</text>`).join('')}${[1, 2, 3].map(i => `<text x="6" y="${8.5 + 12 * i}">${i}</text>`).join('')}</g>
+    <rect class="ac" x="116" y="23" width="38" height="12" fill="none" stroke-width="1.6"/>
+    <rect class="ac" x="48" y="35" width="17" height="12" fill="none" stroke-width="1.6" stroke-dasharray="2.4 1.8"/>
+    <g font-size="9.5" text-anchor="middle">${LIGNES.map(([nom, vals, f], i) => `<text x="12.5" y="${20.5 + 12 * i}" font-size="8.5" text-anchor="start">${nom}</text>${vals.map((v, k) => `<text x="${56.5 + 17 * k}" y="${20.7 + 12 * i}">${v}</text>`).join('')}${f ? `<text class="at" x="135" y="${20.7 + 12 * i}" font-weight="700">${f}</text>` : ''}`).join('')}</g>`);
+
+  DATA.relire.push({
+    id: 'relire-stats',
+    matiere: 'maths',
+    cours: ['ma-ch8'],
+    titre: 'Statistiques : exemples corrigés',
+    sous: 'À relire avant le contrôle',
+    definitions: {
+      titre: 'Le cours sur un exemple',
+      enonce: 'Buts marqués par une équipe lors de 10 matchs : 2 ; 0 ; 3 ; 1 ; 3 ; 5 ; 2 ; 3 ; 1 ; 4.',
+      fig: figDefs,
+      lignes: [
+        ['Effectif', "nombre de fois où une valeur apparaît", "« 3 buts » : 3 fois, <b>effectif 3</b>"],
+        ['Effectif total', "nombre de données (N)", "<b>N = 10</b> matchs"],
+        ['Fréquence', "effectif ÷ effectif total (décimal ou %)", "3 ÷ 10 = <b>0,3 = 30 %</b> des matchs"],
+        ['Moyenne', "somme des valeurs ÷ effectif total", "24 ÷ 10 = <b>2,4 buts</b> par match"],
+        ['Médiane', "on range ; valeur du milieu (N pair : moyenne des deux du milieu)", "5ᵉ et 6ᵉ valeurs : (2 + 3) ÷ 2 = <b>2,5</b>"],
+        ['Étendue', "plus grande valeur − plus petite", "5 − 0 = <b>5 buts</b>"]
+      ]
+    },
+    exemples: [
+      { titre: 'Fréquence et diagramme circulaire',
+        enonce: 'Sur 25 élèves, 8 viennent à vélo. Fréquence ? Angle du secteur « vélo » ?',
+        fig: figFreq,
+        methode: 'fréquence = effectif ÷ effectif total ; angle = fréquence × 360°.',
+        sol: ['8 ÷ 25 = 0,32 : <b>32 % des élèves</b> viennent à vélo.',
+              'Angle : 0,32 × 360 = <b>115,2°</b>.'],
+        piege: "diviser par l'effectif <b>total</b> (25) ; le disque fait 360°, pas 100." },
+      { titre: "Moyenne d'un tableau d'effectifs",
+        enonce: 'Notes : 10 (3 élèves), 12 (5 élèves), 15 (2 élèves). Moyenne de la classe ?',
+        fig: figTabEff, large: true,
+        methode: 'chaque valeur × son effectif, on additionne, puis ÷ effectif total.',
+        sol: ['N = 3 + 5 + 2 = 10 élèves.',
+              '(10 × 3 + 12 × 5 + 15 × 2) ÷ 10 = 120 ÷ 10 = <b>12</b>.'],
+        piege: 'diviser par 10 élèves, pas par 3 notes.' },
+      { titre: 'Les formules du tableur',
+        enonce: "Quelle formule en F2 pour l'effectif total ? En B3 pour nombre × effectif ?",
+        fig: figTableur, large: true,
+        methode: 'une formule commence par = ; B2:E2 : de B2 à E2 ; * pour ×, / pour ÷.',
+        sol: ['F2 : <b>=SOMME(B2:E2)</b> (donne 20).', 'B3 : <b>=B1*B2</b>, puis on l\'étire jusqu\'à E3.'],
+        piege: 'écrire les cellules (=B1*B2), pas les nombres (=0*4) : sinon on ne peut pas étirer.' },
+      { titre: 'Moyenne avec des coefficients',
+        enonce: 'Léa a 14 (coefficient 2), 8 (coefficient 1) et 11 (coefficient 3). Sa moyenne ?',
+        fig: figCoef,
+        methode: 'une note de coefficient 2 compte deux fois ; on divise par la somme des coefficients.',
+        sol: ['(14 × 2 + 8 × 1 + 11 × 3) ÷ (2 + 1 + 3) = 69 ÷ 6 = <b>11,5</b>.'],
+        piege: 'diviser par 6 (les coefficients), pas par 3 (les notes).' },
+      { titre: 'Retrouver une note manquante',
+        enonce: 'Tom a 12, 11 et 13. Quelle 4ᵉ note lui faut-il pour avoir 13 de moyenne ?',
+        fig: figManque,
+        methode: 'total nécessaire = moyenne voulue × nombre de notes.',
+        sol: ['Il faut 4 × 13 = 52 points ; il en a 12 + 11 + 13 = 36.',
+              '52 − 36 = 16 : <b>il lui faut 16</b>.'],
+        piege: '13 au dernier contrôle ne suffit pas : (36 + 13) ÷ 4 = 12,25.' },
+      { titre: "Médiane d'une liste, et la phrase",
+        enonce: 'Trajets de 7 élèves (en min) : 12 ; 5 ; 20 ; 8 ; 15 ; 5 ; 30. Médiane ?',
+        fig: figMed7,
+        methode: 'ranger ; N impair : la valeur du milieu, de rang (N + 1) ÷ 2.',
+        sol: ['Rangés : 5 ; 5 ; 8 ; <b>12</b> ; 15 ; 20 ; 30. Rang (7 + 1) ÷ 2 = 4 : <b>médiane 12 min</b>.',
+              'Au moins la moitié des élèves mettent 12 min ou moins.'],
+        piege: "ranger d'abord : la 4ᵉ valeur de la liste donnée (8) n'est pas la médiane." },
+      { titre: 'Médiane dans un tableau',
+        enonce: 'Frères et sœurs de 20 élèves : 0 (4 élèves), 1 (9), 2 (5), 3 (2). Médiane ?',
+        fig: figCumul, large: true,
+        methode: 'N pair : moyenne des valeurs de rangs N ÷ 2 et N ÷ 2 + 1 ; les effectifs cumulés les situent.',
+        sol: ['N = 20 : rangs 10 et 11. Cumulés : 4 ; 13 ; 18 ; 20, donc les rangs 5 à 13 valent 1 : <b>médiane 1</b>.'],
+        piege: 'la médiane est une valeur (1), pas un effectif (9).' },
+      { titre: 'Moyenne ou médiane ?',
+        enonce: 'Salaires : 1 500 ; 1 600 ; 1 700 ; 1 800 ; 9 000 €. Moyenne ou médiane ?',
+        fig: figExtreme, large: true,
+        methode: 'une valeur extrême tire la moyenne, pas la médiane.',
+        sol: ['Moyenne : 15 600 ÷ 5 = <b>3 120 €</b>. Médiane (3ᵉ valeur) : <b>1 700 €</b>.',
+              '4 sur 5 gagnent moins que la moyenne : <b>la médiane représente mieux</b> la série.'],
+        piege: 'le salaire de 9 000 € tire la moyenne vers le haut.' }
+    ]
+  });
+
   /* espaces insécables : pas de retour à la ligne entre un nombre et son unité,
      ni avant « : », ni au milieu de « 50 000 », ni juste après un signe d'opération */
   const insecable = t => t
@@ -561,8 +727,11 @@
     .replace(/\)\(/g, ')\u2060(');
   for (const f of DATA.relire) for (const face of f.faces || [f]) {
     if (face.conseil) face.conseil = insecable(face.conseil);
+    const d = face.definitions;
+    if (d) { d.enonce = insecable(d.enonce); d.lignes = d.lignes.map(l => l.map(insecable)); }
     for (const e of face.exemples) {
       e.enonce = insecable(e.enonce);
+      if (e.methode) e.methode = insecable(e.methode);
       e.sol = e.sol.map(insecable);
       e.piege = insecable(e.piege);
     }

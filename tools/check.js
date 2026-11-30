@@ -83,7 +83,7 @@ for (const r of RL) {
   if (!matieres.has(r.matiere)) err(id, 'matiere inconnue : ' + r.matiere);
   if (!str(r.titre)) err(id, 'titre manquant');
   for (const c of r.cours || []) if (!ids.has(c)) err(id, 'chapitre inconnu : ' + c);
-  const faces = r.faces || [{ exemples: r.exemples }];
+  const faces = r.faces || [{ definitions: r.definitions, exemples: r.exemples }];
   if (faces.length > 2) err(id, 'deux faces au plus (une feuille recto verso)');
   const tous = faces.flatMap(f => Array.isArray(f.exemples) ? f.exemples : []);
   if (!tous.length || faces.some(f => !Array.isArray(f.exemples) || !f.exemples.length)) { err(id, 'exemples manquants'); continue; }
@@ -94,6 +94,19 @@ for (const r of RL) {
     if (!Array.isArray(e.sol) || !e.sol.length || !e.sol.every(str)) err(id, `exemple ${i + 1} : sol (lignes) invalide`);
     if (!new RegExp('^<svg [^>]*viewBox="0 0 ' + (e.large ? 156 : 120) + ' ').test(e.fig || '')) err(id, `exemple ${i + 1} : schéma SVG de ${e.large ? 156 : 120} de large attendu`);
     for (const t of ['svg', 'g', 'text']) if (((e.fig || '').match(new RegExp('<' + t + '[\\s>]', 'g')) || []).length !== ((e.fig || '').match(new RegExp('</' + t + '>', 'g')) || []).length) err(id, `exemple ${i + 1} : balises <${t}> non fermées`);
+    if (e.methode !== undefined && !str(e.methode)) err(id, `exemple ${i + 1} : methode vide`);
+  });
+  /* « le cours sur un exemple » : une série, des lignes [mot, définition, sur l'exemple] */
+  faces.forEach((f, i) => {
+    const d = f.definitions;
+    if (!d) return;
+    if (!str(d.enonce)) err(id, `face ${i + 1} : definitions.enonce manquant`);
+    if (!Array.isArray(d.lignes) || !d.lignes.length || !d.lignes.every(l => Array.isArray(l) && l.length === 3 && l.every(str)))
+      err(id, `face ${i + 1} : definitions.lignes doit contenir des [mot, définition, exemple]`);
+    if (d.fig) {
+      if (!/^<svg [^>]*viewBox="0 0 120 /.test(d.fig)) err(id, `face ${i + 1} : schéma des définitions de 120 de large attendu`);
+      for (const t of ['svg', 'g', 'text']) if ((d.fig.match(new RegExp('<' + t + '[\\s>]', 'g')) || []).length !== (d.fig.match(new RegExp('</' + t + '>', 'g')) || []).length) err(id, `face ${i + 1} : balises <${t}> non fermées (définitions)`);
+    }
   });
 }
 

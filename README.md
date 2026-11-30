@@ -12,10 +12,12 @@ Il reprend son moteur, son style et ses chapitres, et ajoute trois choses :
 - **Révision** : 33 sessions, rangées par matière (dont trois d'entraînement à la proportionnalité, dans `brevet/proportionnalite.js`, et deux de statistiques, dont un exercice type brevet, dans `brevet/statistiques.js`). Chaque session contient l'essentiel, un QCM interactif,
   des exercices et le corrigé (caché jusqu'à ce qu'on l'ouvre), avec des liens vers le cours et la méthode à relire.
 - **À relire** (`brevet/relire.js`) : des exemples corrigés courts, chacun avec un petit schéma, à relire avant
-  une épreuve. Deux fiches pour l'instant :
+  une épreuve (rien à faire : on lit). Les fiches :
   « Maths : exemples corrigés de tous les chapitres », 22 exemples sur une feuille A4 recto verso (chapitres 1 à 4 au recto,
   5 à 8 au verso) ;
-  « Proportionnalité : exemples corrigés », 12 exemples sur une page A4.
+  « Proportionnalité : exemples corrigés », 12 exemples sur une page A4 ;
+  « Statistiques : exemples corrigés », une page A4 : « le cours sur un exemple » (bloc `definitions` : une série,
+  et chaque mot appliqué à cette série), puis 8 exemples avec leur `methode`, leur corrigé et leur piège.
   Elles sont en tête de la matière dans Révision, sur la page Maths et dans Examens (pour « tous les chapitres »).
   Depuis un chapitre, le lien ouvre directement ses exemples. À l'écran : `#/relire/<id>` ; impression : `#/imprimer/relire/<id>`
   (la taille du texte s'ajuste pour que chaque face tienne sur une page).

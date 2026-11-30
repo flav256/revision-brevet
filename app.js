@@ -135,7 +135,7 @@ const sessionsMatiere = id => BREVET.sessions.filter(s => s.matiere === id);
    pour « tous les chapitres ») : brevet/relire.js */
 const RELIRE = DATA.relire || [];
 const ficheRelire = id => RELIRE.find(r => r.id === id);
-const facesRelire = r => r.faces || [{ conseil: r.conseil, exemples: r.exemples }];
+const facesRelire = r => r.faces || [{ conseil: r.conseil, definitions: r.definitions, exemples: r.exemples }];
 const exemplesRelire = r => facesRelire(r).flatMap(f => f.exemples);
 const formatRelire = r => facesRelire(r).length > 1 ? 'A4 recto verso' : '1 page A4';
 const relireDe = cids => RELIRE.filter(r => (r.cours || []).some(c => cids.includes(c)));
@@ -967,11 +967,26 @@ const tagChapitre = e => { const c = e.cours && chapitre(e.cours); return c ? c.
 function exempleRelire(e, n, classe = '', tag = '') {
   return `<article class="rl-ex${classe}">
     <h3><span class="rl-n">${n}</span><span class="rl-t">${esc(e.titre)}</span>${tag ? `<span class="rl-tag">${esc(tag)}</span>` : ''}</h3>
-    <figure class="rl-fig${e.large ? ' rl-fig-l' : ''}">${e.fig}</figure>
+    ${e.fig ? `<figure class="rl-fig${e.large ? ' rl-fig-l' : ''}">${e.fig}</figure>` : ''}
     <p class="rl-q">${e.enonce}</p>
+    ${e.methode ? `<p class="rl-methode"><b>Méthode</b> : ${e.methode}</p>` : ''}
     <div class="rl-sol">${e.sol.map(l => `<p>${l}</p>`).join('')}</div>
     ${e.piege ? `<p class="rl-piege"><b>Piège</b> : ${e.piege}</p>` : ''}
   </article>`;
+}
+
+/* « le cours sur un exemple » : une série, et chaque mot du cours appliqué à cette série */
+function definitionsRelire(d, classe = '') {
+  return `<section class="rl-defs${classe}">
+    ${d.titre ? `<h3>${esc(d.titre)}</h3>` : ''}
+    <p class="rl-q">${d.enonce}</p>
+    <div class="rl-defs-c">
+      ${d.fig ? `<figure class="rl-fig rl-defs-fig">${d.fig}</figure>` : ''}
+      <table class="rl-defs-t"><thead><tr><th>Le mot</th><th>Ce que c'est</th><th>Sur l'exemple</th></tr></thead><tbody>
+      ${d.lignes.map(([mot, def, ex]) => `<tr><th scope="row">${mot}</th><td>${def}</td><td class="rl-defs-ex">${ex}</td></tr>`).join('')}
+      </tbody></table>
+    </div>
+  </section>`;
 }
 
 function vueRelire(id) {
@@ -983,10 +998,11 @@ function vueRelire(id) {
   const multi = cours.length > 1;
   const tous = exemplesRelire(r);
   const carte = (e) => exempleRelire(e, tous.indexOf(e) + 1, ' glass card');
+  const defs = facesRelire(r).map(f => f.definitions).filter(Boolean);
   let html = fil([['Accueil', '#/'], ['Révision', '#/revision'], [m.nom, null]])
     + `<span class="flag chapflag" style="margin:12px 0 0"><i class="dot" style="background:${m.couleur}"></i>${esc(m.nom)} · À relire${multi ? ' · tous les chapitres' : cours.length ? ' · ' + esc(cours[0].numero) : ''}</span>
     <h1 class="title">${esc(r.titre)}</h1>
-    <p class="subtitle">${esc(r.sous || 'À relire')} : ${tous.length} exercices corrigés${multi ? ` des ${cours.length} chapitres` : ''}, chacun avec un petit schéma. Imprimé : ${multi ? 'une feuille A4 recto verso' : 'une page A4'}.</p>
+    <p class="subtitle">${esc(r.sous || 'À relire')} : ${defs.length ? 'le cours sur un exemple, puis ' : ''}${tous.length} exemples déjà corrigés${multi ? ` des ${cours.length} chapitres` : ''}, chacun avec un petit schéma${tous.some(e => e.methode) ? ', la méthode et le piège' : ''}. Rien à faire : on lit. Imprimé : ${multi ? 'une feuille A4 recto verso' : 'une page A4'}.</p>
     <div class="actions">
       <button class="btn imp" onclick="go('#/imprimer/relire/${r.id}')">${ICONE_IMP}Imprimer (${formatRelire(r)})</button>
       ${multi ? '' : cours.map(c => `<button class="btn quiet" onclick="go('#/chapitre/${c.id}')">Le cours</button>`).join('')}
@@ -1003,7 +1019,12 @@ function vueRelire(id) {
       html += `<h2 class="section rl-chap" id="rl-${c.id}">${esc(c.numero)} · ${esc(c.titre)} <small><a href="#/chapitre/${c.id}">le cours</a></small></h2>
         <div class="rl-grille">${l.map(carte).join('')}</div>`;
     }
-  } else html += `<div class="rl-grille">${tous.map(carte).join('')}</div>`;
+  } else {
+    if (defs.length) html += defs.map(d => `<h2 class="section">${esc(d.titre || 'Le cours sur un exemple')}</h2>`
+      + definitionsRelire({ ...d, titre: '' }, ' glass card')).join('')
+      + `<h2 class="section">Des exemples corrigés <small>· la méthode, le corrigé, le piège</small></h2>`;
+    html += `<div class="rl-grille">${tous.map(carte).join('')}</div>`;
+  }
   html += `</div><aside class="chap-side">`;
   if (cours.length) html += `<h2 class="section">Revoir le cours</h2><div class="glass list sidelist">${cours.map(ligneChapitre).join('')}</div>`;
   const sess = multi ? [] : [...new Set(cours.flatMap(c => sessionsDe(c.id)))];
@@ -1765,6 +1786,8 @@ function feuillesRelire(r) {
   return faces.map((f, i) => feuille(m,
     teteFeuille(m, sur, r.titre, f.titre || (faces.length > 1 ? (i ? 'Verso' : 'Recto') : r.sous || 'À relire')),
     (f.conseil ? `<div class="f-cle f-rl-conseil">${f.conseil}</div>` : '')
+    + (f.definitions ? definitionsRelire(f.definitions)
+      + `<h2 class="f-rl-h">Des exemples corrigés <small>la méthode, le corrigé, le piège</small></h2>` : '')
     + `<div class="f-rl">${f.exemples.map(e => exempleRelire(e, ++n, '', multi ? tagChapitre(e) : '')).join('')}</div>`,
     pied, { max: 10.5, min: 7.5 })).join('');
 }
